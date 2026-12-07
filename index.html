@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AA.uidchecker | Free Fire UID Checker</title>
+<style>
+*{box-sizing:border-box}body{margin:0;min-height:100vh;padding:22px;display:grid;place-items:center;background:radial-gradient(circle at 15% 10%,#254c83 0,#101d36 42%,#090f1e 100%);font-family:Arial,Helvetica,sans-serif;color:#f5f7ff}
+.wrap{width:min(100%,500px)}.brand{text-align:center;margin-bottom:20px}.mark{display:inline-grid;place-items:center;width:62px;height:62px;border-radius:18px;background:linear-gradient(135deg,#ffb02e,#ff5a36);font-size:28px;font-weight:900;color:#10182b;box-shadow:0 10px 35px #ff8c2e33}
+h1{margin:12px 0 6px;font-size:30px;letter-spacing:.5px}.brand p{margin:0;color:#aebbd3;font-size:14px}
+.panel{background:#121e34;border:1px solid #31415f;border-radius:22px;padding:24px;box-shadow:0 25px 80px #0006}
+.tag{display:inline-block;background:#243754;color:#ffd17a;border:1px solid #52617a;border-radius:999px;padding:6px 10px;font-size:11px;font-weight:700;letter-spacing:.8px}
+h2{font-size:19px;margin:16px 0 7px}.sub{color:#aebbd3;font-size:13px;line-height:1.5;margin:0 0 18px}
+label{display:block;font-size:13px;font-weight:700;margin:0 0 8px}
+input{width:100%;padding:15px;border-radius:12px;border:1px solid #465875;background:#0b1528;color:white;font-size:16px;outline:none}
+input:focus{border-color:#ffb02e;box-shadow:0 0 0 3px #ffb02e22}
+button{width:100%;margin-top:13px;padding:15px;border:0;border-radius:12px;background:linear-gradient(90deg,#ffb02e,#ff7438);font-size:15px;font-weight:900;color:#182033;cursor:pointer}
+.result{display:none;margin-top:20px;border:1px solid #354968;border-radius:15px;overflow:hidden}
+.resulthead{padding:14px 16px;background:#1a2b48;font-weight:800}.item{display:flex;justify-content:space-between;gap:14px;padding:12px 16px;border-top:1px solid #293b58;font-size:13px}.item span{color:#aebbd3}.item strong{text-align:right;overflow-wrap:anywhere}
+.notice{margin:16px 0 0;padding:12px;border-radius:12px;background:#28283a;color:#d5d9e8;font-size:12px;line-height:1.5}
+.foot{text-align:center;color:#8292ad;font-size:11px;margin-top:15px}
+@media(max-width:420px){body{padding:14px}.panel{padding:19px}h1{font-size:26px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="brand">
+    <div class="mark">AA</div>
+    <h1>AA.uidchecker</h1>
+    <p>Free Fire UID Checker</p>
+  </header>
+  <main class="panel">
+    <span class="tag">PLAYER LOOKUP</span>
+    <h2>Welcome, Player!</h2>
+    <p class="sub">Enter a Free Fire player UID to view information available from a verified, authorized data source.</p>
+    <form id="lookup">
+      <label for="uid">Enter Free Fire UID</label>
+      <input id="uid" name="uid" inputmode="numeric" autocomplete="off" placeholder="e.g. 1234567890" pattern="[0-9]{5,20}" required>
+      <button type="submit">CHECK UID&nbsp; →</button>
+    </form>
+    <section class="result" id="result" aria-live="polite">
+      <div class="resulthead">UID lookup result</div>
+      <div class="item"><span>UID</span><strong id="rUid"></strong></div>
+      <div class="item"><span>Nickname</span><strong>Not connected to game data</strong></div>
+      <div class="item"><span>Level</span><strong>Not available</strong></div>
+      <div class="item"><span>Account creation date</span><strong>Not publicly available</strong></div>
+      <div class="item"><span>Login method (Google / Facebook / Guest)</span><strong>Private account information</strong></div>
+      <div class="item"><span>Last online</span><strong>Not publicly available</strong></div>
+    </section>
+    <div class="notice"><b>Demo notice:</b> This is a front-end preview. It does not connect to Free Fire servers or retrieve real player data. Private login details and exact activity information must not be exposed without the account owner's permission. Real public profile lookup needs an authorized data source/API.</div>
+  </main>
+  <div class="foot">AA.uidchecker · Fan-made demo · Not affiliated with Garena</div>
+</div>
+<script>
+document.getElementById('lookup').addEventListener('submit',function(e){
+  e.preventDefault();
+  const uid=document.getElementById('uid').value.trim();
+  document.getElementById('rUid').textContent=uid;
+  document.getElementById('result').style.display='block';
+  document.getElementById('result').scrollIntoView({behavior:'smooth',block:'nearest'});
+});
+</script>
+</body>
+</html>
